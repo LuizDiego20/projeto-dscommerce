@@ -2,6 +2,7 @@ package com.luiz.dscommerce.entities;
 
 import java.time.Instant;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import com.luiz.dscommerce.enums.OrderStatus;
@@ -89,6 +90,14 @@ public class Order {
 
     public void setPayment(Payment payment) {
         this.payment = payment;
+    }
+
+    public Set<OrderItem> getItems() {
+        return items;
+    }
+
+    public List<Products> geProducts(){
+        return items.stream().map(x -> x.getProducts()).toList();
     }
 
 }
